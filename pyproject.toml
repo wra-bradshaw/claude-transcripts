@@ -1,0 +1,30 @@
+[project]
+name = "ccindex"
+version = "0.1.0"
+description = "Fetch your Claude Code web sessions, share them, and publish a static index page"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "rich>=13.7",
+]
+
+[project.scripts]
+ccindex = "ccindex.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ccindex"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

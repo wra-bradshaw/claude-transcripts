@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site_title }}</title>
+<meta name="description" content="{{ site_description }}">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ root }}/assets/site.css">
+</head>
+<body data-page="index" data-root="{{ root }}"
+      data-index="{{ index_url }}" data-corpus="{{ data_url }}">
+<div class="wrap">
+  <header class="masthead">
+    <h1>{{ site_title }}</h1>
+    <p class="sub">{{ site_description }}</p>
+  </header>
+
+  <div class="toolbar">
+    <label class="searchbox">
+      <input type="search" id="q" autocomplete="off" spellcheck="false"
+             placeholder="Search titles, prompts, and full transcripts — press /">
+    </label>
+    <div class="segmented" role="group" aria-label="Filter">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="shared" aria-pressed="false">Shared</button>
+      <button type="button" data-filter="private" aria-pressed="false">Private</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panelhead">
+      <span id="count">{{ count }} session{{ '' if count == 1 else 's' }}</span>
+      <span id="status"></span>
+      <span class="spacer"></span>
+      <label>Sort
+        <select id="sort">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="turns">Most turns</option>
+          <option value="messages">Longest transcript</option>
+          <option value="title">Title</option>
+        </select>
+      </label>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>Nothing matches that search.</div>
+  </div>
+
+  <footer>
+    Generated {{ generated_at }} · this page reads
+    <a href="{{ index_url }}">{{ index_url }}</a>, and searching pulls in
+    <a href="{{ data_url }}">{{ data_url }}</a>, which holds every transcript on the site ·
+    shared links open for anyone signed in to a Claude account
+  </footer>
+</div>
+<script src="{{ root }}/assets/app.js"></script>
+</body>
+</html>

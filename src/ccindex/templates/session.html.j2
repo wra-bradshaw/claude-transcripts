@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ session.title }} · {{ site_title }}</title>
+<meta name="description" content="{{ session.description }}">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ root }}/assets/site.css">
+</head>
+<body data-page="session" data-root="{{ root }}" data-transcript="{{ transcript_url }}"
+      data-session="{{ session.id }}">
+<div class="wrap">
+  <a class="crumb" href="{{ root }}/index.html">← {{ site_title }}</a>
+
+  <header class="sessionhead">
+    <h1>{{ session.title }}</h1>
+    <div class="facts">
+      <span class="mono">{{ session.id }}</span>
+      {% if session.repo %}<span>·</span><span class="mono">{{ session.repo }}{% if session.branch %} @ {{ session.branch }}{% endif %}</span>{% endif %}
+      <span>·</span><span>{{ session.turns }} turn{{ '' if session.turns == 1 else 's' }}</span>
+      <span>·</span><span>{{ session.message_count }} message{{ '' if session.message_count == 1 else 's' }}</span>
+      <span>·</span><span>{{ session.started_at[:10] }}</span>
+    </div>
+    {% if session.description %}<p class="sub">{{ session.description }}</p>{% endif %}
+
+    <div class="actions">
+      {% if session.shared %}
+        <a class="btn primary" href="{{ session.url }}" target="_blank" rel="noopener">Open in Claude ↗</a>
+      {% else %}
+        <span class="pill off">not shared — the Claude link only opens for you</span>
+      {% endif %}
+      <span id="viewer-actions" hidden>
+        <button class="btn" type="button" id="expand">Expand tool calls</button>
+        <button class="btn" type="button" id="tools">Hide tool results</button>
+      </span>
+    </div>
+  </header>
+
+  <div class="transcript" id="transcript">
+    <div class="notice">Loading the transcript…</div>
+  </div>
+
+  <div class="pager">
+    {% if prev %}<a class="btn" href="{{ root }}/{{ prev.page }}">← {{ prev.title }}</a>{% endif %}
+    {% if next %}<a class="btn" href="{{ root }}/{{ next.page }}">{{ next.title }} →</a>{% endif %}
+  </div>
+
+  <footer>
+    Generated {{ generated_at }} · this transcript as JSON:
+    <a href="{{ transcript_url }}">{{ transcript_url }}</a> ·
+    the whole archive: <a href="{{ data_url }}">{{ data_url }}</a>
+  </footer>
+</div>
+<script src="{{ root }}/assets/app.js"></script>
+</body>
+</html>
